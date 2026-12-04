@@ -1,3 +1,280 @@
-<h1>rclone for Void X</h1>
-<p>Personal tool used to upload my own files to my Google Drive.</p>
-<p><a href="privacy.html">Privacy policy</a></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Void X Drive Uploader · powered by rclone</title>
+  <meta name="description" content="A personal tool by Void X that uploads the owner's own files to Google Drive using rclone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070d;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #e9e9f2;
+      --muted: #9a9ab0;
+      --a1: #7c5cff;
+      --a2: #00d4ff;
+      --a3: #ff4fd8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ---------- animated background ---------- */
+    .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55;
+      animation: float 18s ease-in-out infinite;
+    }
+    .orb.o1 { width: 480px; height: 480px; background: var(--a1); top: -120px; left: -100px; }
+    .orb.o2 { width: 420px; height: 420px; background: var(--a2); bottom: -140px; right: -80px; animation-delay: -6s; }
+    .orb.o3 { width: 320px; height: 320px; background: var(--a3); top: 40%; left: 55%; animation-delay: -12s; opacity: 0.35; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(60px, -40px) scale(1.08); }
+      66% { transform: translate(-40px, 50px) scale(0.95); }
+    }
+    .grid {
+      position: fixed; inset: 0; z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+
+    /* ---------- layout ---------- */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 7, 13, 0.55); border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      display: grid; place-items: center; font-size: 15px; color: #fff;
+      box-shadow: 0 0 24px rgba(124, 92, 255, 0.6);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.7); } }
+    nav a.link { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 22px; transition: color .2s; }
+    nav a.link:hover { color: var(--text); }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 110px 0 80px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 999px; font-size: 13px; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #2bff88; box-shadow: 0 0 12px #2bff88; animation: blink 2s infinite; }
+    @keyframes blink { 50% { opacity: 0.3; } }
+    h1 {
+      font-size: clamp(40px, 7vw, 76px); line-height: 1.05; letter-spacing: -0.04em;
+      font-weight: 800; margin: 26px 0 20px;
+    }
+    .gradient {
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a1));
+      background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shine 8s linear infinite;
+    }
+    @keyframes shine { to { background-position: 300% 0; } }
+    .lead { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .cta { margin-top: 38px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 26px; border-radius: 14px; font-weight: 600; font-size: 15px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn.primary {
+      color: #fff; background: linear-gradient(135deg, var(--a1), #5a3dff);
+      box-shadow: 0 10px 30px rgba(124, 92, 255, 0.45);
+    }
+    .btn.primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(124, 92, 255, 0.6); }
+    .btn.ghost { color: var(--text); background: var(--card); border: 1px solid var(--border); }
+    .btn.ghost:hover { transform: translateY(-3px); background: rgba(255,255,255,0.08); }
+
+    /* ---------- upload animation ---------- */
+    .flow {
+      margin: 70px auto 0; max-width: 620px; display: flex; align-items: center; justify-content: space-between;
+      padding: 26px 30px; border-radius: 22px; background: var(--card); border: 1px solid var(--border);
+    }
+    .node { text-align: center; font-size: 13px; color: var(--muted); }
+    .node .ico {
+      width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 16px; display: grid; place-items: center;
+      font-size: 26px; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    }
+    .track { flex: 1; height: 4px; margin: 0 16px 24px; border-radius: 4px; background: rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+    .track::after {
+      content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, transparent, var(--a2), var(--a1));
+      animation: move 1.8s ease-in-out infinite;
+    }
+    .track.t2::after { animation-delay: .9s; }
+    @keyframes move { to { left: 100%; } }
+
+    /* ---------- sections ---------- */
+    section { padding: 80px 0; }
+    .eyebrow { color: var(--a2); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+    h2 { text-align: center; font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.03em; margin: 10px 0 46px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--border);
+      transition: transform .3s, border-color .3s, box-shadow .3s; position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(124, 92, 255, 0.18), transparent 40%);
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(124, 92, 255, 0.5); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .card:hover::before { opacity: 1; }
+    .card .ico { font-size: 28px; margin-bottom: 14px; }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    .steps { display: grid; gap: 16px; max-width: 760px; margin: 0 auto; counter-reset: s; }
+    .step {
+      display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .step::before {
+      counter-increment: s; content: counter(s);
+      flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2));
+    }
+    .step h3 { font-size: 17px; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    footer { padding: 40px 0 60px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    footer a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--muted); }
+
+    /* ---------- reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 560px) {
+      nav a.link.hide-sm { display: none; }
+      .flow { padding: 20px 16px; }
+      .node .ico { width: 48px; height: 48px; font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <div class="grid"></div>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo"><div class="logo-mark">☁</div>Void X Uploader</div>
+      <div>
+        <a class="link hide-sm" href="#features">Features</a>
+        <a class="link hide-sm" href="#how">How it works</a>
+        <a class="link" href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="badge reveal"><span class="dot"></span> Personal tool · powered by rclone</div>
+    <h1 class="reveal delay-1">Move my files to<br><span class="gradient">Google Drive</span>, effortlessly.</h1>
+    <p class="lead reveal delay-2">
+      Void X Uploader is a private utility used only by its owner. It transfers the owner's own files
+      into their own Google Drive using the open-source tool rclone and Google's official Drive API.
+    </p>
+    <div class="cta reveal delay-3">
+      <a class="btn primary" href="#how">See how it works</a>
+      <a class="btn ghost" href="privacy.html">Privacy policy</a>
+    </div>
+
+    <div class="flow reveal delay-3" aria-hidden="true">
+      <div class="node"><div class="ico">💻</div>My files</div>
+      <div class="track"></div>
+      <div class="node"><div class="ico">⚙️</div>rclone</div>
+      <div class="track t2"></div>
+      <div class="node"><div class="ico">📁</div>My Drive</div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow reveal">Features</p>
+      <h2 class="reveal">Simple, private and secure</h2>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="ico">🔐</div>
+          <h3>Official Google sign-in</h3>
+          <p>Access is granted through Google's own OAuth screen. Passwords are never seen or stored.</p>
+        </div>
+        <div class="card reveal delay-1">
+          <div class="ico">👤</div>
+          <h3>Owner-only</h3>
+          <p>Used only by its owner, for the owner's own Google Drive. It is not offered to the public.</p>
+        </div>
+        <div class="card reveal delay-2">
+          <div class="ico">⚡</div>
+          <h3>Fast transfers</h3>
+          <p>rclone uploads files in parallel with automatic retries, so large folders arrive reliably.</p>
+        </div>
+        <div class="card reveal delay-3">
+          <div class="ico">🚫</div>
+          <h3>No data collection</h3>
+          <p>No analytics, no ads, no selling or sharing of data. Files go straight to the owner's Drive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal">Three steps, no surprises</h2>
+      <div class="steps">
+        <div class="step reveal"><div><h3>Sign in with Google</h3><p>The owner approves Drive access once on Google's consent screen.</p></div></div>
+        <div class="step reveal delay-1"><div><h3>Choose files</h3><p>The owner picks which of their own files or folders to transfer.</p></div></div>
+        <div class="step reveal delay-2"><div><h3>Upload to Drive</h3><p>rclone uploads them to the owner's Drive folder. Access can be removed at any time from the Google Account.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Void X · Personal, non-commercial tool</span>
+      <span><a href="privacy.html">Privacy policy</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("mousemove", (ev) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--x", (ev.clientX - r.left) + "px");
+        card.style.setProperty("--y", (ev.clientY - r.top) + "px");
+      });
+    });
+  </script>
+</body>
+</html>
