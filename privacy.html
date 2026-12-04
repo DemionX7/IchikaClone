@@ -1,3 +1,226 @@
-<h1>Privacy Policy</h1>
-<p>This app is used only by its owner to transfer the owner's own files to Google Drive.
-It does not collect, store or share any personal data with anyone.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy · Void X Drive Uploader</title>
+  <meta name="description" content="Privacy policy for Void X Drive Uploader, a personal tool that uploads the owner's files to Google Drive.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070d;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #e9e9f2;
+      --muted: #a3a3b8;
+      --a1: #7c5cff;
+      --a2: #00d4ff;
+      --a3: #ff4fd8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.75; overflow-x: hidden;
+    }
+    .bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.4; animation: float 20s ease-in-out infinite; }
+    .orb.o1 { width: 460px; height: 460px; background: var(--a1); top: -160px; right: -120px; }
+    .orb.o2 { width: 380px; height: 380px; background: var(--a2); bottom: -160px; left: -120px; animation-delay: -8s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-50px, 40px); }
+    }
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 20;
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3));
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+    }
+    nav {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 7, 13, 0.6); border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; color: var(--text); }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff;
+      background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 0 22px rgba(124, 92, 255, 0.6);
+    }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .back:hover { color: var(--text); }
+
+    header { padding: 80px 0 40px; text-align: center; }
+    h1 {
+      font-size: clamp(38px, 6vw, 60px); letter-spacing: -0.04em; line-height: 1.1; font-weight: 800;
+      background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a1)); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 9s linear infinite;
+    }
+    @keyframes shine { to { background-position: 300% 0; } }
+    .updated {
+      display: inline-block; margin-top: 16px; padding: 6px 14px; border-radius: 999px; font-size: 13px;
+      color: var(--muted); background: var(--card); border: 1px solid var(--border);
+    }
+    .summary {
+      margin: 30px 0 10px; padding: 22px 24px; border-radius: 18px; text-align: left;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.15), rgba(0, 212, 255, 0.08));
+      border: 1px solid rgba(124, 92, 255, 0.35);
+    }
+    .summary strong { color: #fff; }
+
+    main { padding-bottom: 70px; }
+    .block {
+      margin: 18px 0; padding: 26px 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s;
+    }
+    .block:hover { border-color: rgba(124, 92, 255, 0.45); transform: translateY(-2px); }
+    .block h2 { font-size: 20px; letter-spacing: -0.01em; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+    .num {
+      flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 14px;
+      color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2));
+    }
+    .block p, .block li { color: var(--muted); font-size: 15.5px; }
+    .block ul { padding-left: 20px; margin-top: 8px; }
+    .block li { margin: 6px 0; }
+    .block code {
+      font-size: 13px; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #cfcfe6;
+      word-break: break-all;
+    }
+    a { color: var(--a2); }
+
+    footer { padding: 30px 0 50px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; text-align: center; }
+    footer a { color: var(--text); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="bg"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="./"><div class="logo-mark">☁</div>Void X Uploader</a>
+      <a class="back" href="./">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header>
+      <h1 class="reveal">Privacy Policy</h1>
+      <div class="updated reveal">Last updated: 4 December 2026</div>
+      <div class="summary reveal">
+        <strong>In short:</strong> Void X Drive Uploader is a personal, non-commercial tool used only by its owner
+        to upload the owner's own files to the owner's own Google Drive. It does not collect, sell or share
+        anyone's personal data.
+      </div>
+    </header>
+
+    <main>
+      <div class="block reveal">
+        <h2><span class="num">1</span>Who we are</h2>
+        <p>
+          "Void X Drive Uploader" (the "App") is operated by Void X for personal use. It is built on
+          <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a>, an open-source file transfer tool,
+          and connects to Google Drive through Google's official Drive API.
+        </p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">2</span>Google user data the App accesses</h2>
+        <p>When the owner signs in with Google, the App requests these permissions (scopes):</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/drive</code> to upload, list, organise and delete files in the owner's Drive.</li>
+          <li><code>https://www.googleapis.com/auth/docs</code> to handle Google Docs files that are part of a transfer.</li>
+          <li><code>https://www.googleapis.com/auth/drive.metadata.readonly</code> to read file names, sizes and folder structure.</li>
+        </ul>
+        <p>The App does not request access to Gmail, contacts, calendar, location or any other Google service.</p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">3</span>How the data is used</h2>
+        <ul>
+          <li>Only to copy, list, check and manage files that the owner chooses to transfer.</li>
+          <li>Never for advertising, profiling, analytics or training of AI models.</li>
+          <li>Never sold, rented or transferred to third parties.</li>
+          <li>Never read by any human other than the owner.</li>
+        </ul>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">4</span>Storage and security</h2>
+        <p>
+          Google issues an access token after sign-in. This token is stored only in the owner's private rclone
+          configuration on devices and servers the owner controls. File contents are sent directly between those
+          devices and Google's servers over encrypted HTTPS connections. The App runs no separate database of
+          user data and no tracking cookies.
+        </p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">5</span>Sharing and disclosure</h2>
+        <p>
+          The App does not share Google user data with anyone. Data could only be disclosed if required by law,
+          and even then only to the extent legally required.
+        </p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">6</span>Google API Services User Data Policy</h2>
+        <p>
+          The App's use and transfer of information received from Google APIs adheres to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">7</span>Removing access and deleting data</h2>
+        <p>
+          Access can be removed at any time at
+          <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">myaccount.google.com/connections</a>.
+          Removing access immediately invalidates the stored token. Deleting the rclone configuration removes
+          the token from the owner's devices. Files already uploaded stay in Google Drive until deleted there.
+        </p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">8</span>Children</h2>
+        <p>The App is not directed at children and is not used to collect information from anyone under 13.</p>
+      </div>
+
+      <div class="block reveal">
+        <h2><span class="num">9</span>Changes and contact</h2>
+        <p>
+          If this policy changes, the new version will be posted on this page with a new "Last updated" date.
+          Questions: <a href="mailto:voidxsupport@gmail.com">voidxsupport@gmail.com</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Void X · <a href="./">Home</a></div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    const bar = document.getElementById("progress");
+    addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    }, { passive: true });
+  </script>
+</body>
+</html>
